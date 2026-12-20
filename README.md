@@ -68,6 +68,36 @@ The GitHub issue backlog is the source of truth for implementation. We are prior
 
 Active build for Zura Hack. The repository is being developed as a working product with real persistence and real user journeys, not a collection of static screens.
 
+## Local development
+
+Requirements: Node.js 20+ and npm 10+.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+Useful checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The health endpoint is available at `GET /health` and returns a small JSON status response suitable for deployment checks.
+
+## Database foundation
+
+The initial Postgres schema lives in `db/001_initial_schema.sql`. It is intentionally provider-neutral so the authentication and database provider can be connected in the next issue without rewriting the product model. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.
+
+## Deployment
+
+The app is configured as a standard Next.js production build. Set `NEXT_PUBLIC_APP_URL` in the deployment environment, run `npm run build`, and start it with `npm run start`. The CI workflow runs typechecking, linting, and the production build on pushes and pull requests.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,3 @@
+-- Safe seed file. It is intentionally empty until the application schema and
+-- authentication provider are connected. Add development-only seed data here,
+-- never production credentials or private research evidence.
