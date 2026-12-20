@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
+import { ResearchExplorer } from "@/components/research-explorer";
 import { formatDate, formatTargetAmount, getPublicProject, labelResourceKind } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         <article className="project-story">
           <p className="eyebrow">THE RESEARCH</p><p className="project-summary">{project.summary}</p>
           {project.impactStatement && <div className="impact-panel"><span className="owner-label">EXPECTED IMPACT</span><p>{project.impactStatement}</p></div>}
+          <ResearchExplorer projectId={project.id} />
           <div className="milestone-section"><div className="detail-section-heading"><div><p className="eyebrow">PROGRESS / {completedMilestones} OF {project.milestones.length}</p><h2>Milestones</h2></div><span className="progress-mark" aria-hidden="true">{project.milestones.length ? Math.round((completedMilestones / project.milestones.length) * 100) : 0}%</span></div>
             {project.milestones.length ? <ol className="milestone-list">{project.milestones.map((milestone, index) => <li key={milestone.id} className={milestone.status === "accepted" ? "milestone-complete" : ""}><span className="milestone-number">0{index + 1}</span><div><strong>{milestone.title}</strong><span>{milestone.status.replaceAll("_", " ")} / {formatDate(milestone.dueDate)}</span>{milestone.evidenceUrl && <a className="milestone-evidence" href={milestone.evidenceUrl} target="_blank" rel="noreferrer">View evidence -&gt;</a>}</div></li>)}</ol> : <p className="empty-detail">The researcher has not published milestones yet.</p>}
           </div>
