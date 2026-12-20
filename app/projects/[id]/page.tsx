@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { ResearchExplorer } from "@/components/research-explorer";
+import { OfferForm } from "@/components/offer-form";
 import { formatDate, formatTargetAmount, getPublicProject, labelResourceKind } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +36,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         </article>
         <aside className="support-panel"><p className="eyebrow">OPEN GAPS / {project.resourceGaps.length}</p><h2>What this work needs next.</h2><p className="support-panel-copy">Support can be practical, financial, or expertise-led. Every offer starts with a clear gap.</p>
           <div className="gap-list">{project.resourceGaps.length ? project.resourceGaps.map((gap) => <div className="gap-item" key={gap.id}><div><strong>{labelResourceKind(gap.kind)}</strong><span>{gap.status}</span></div><p>{gap.description}</p>{formatTargetAmount(gap.targetAmount) && <b>{formatTargetAmount(gap.targetAmount)}</b>}</div>) : <p className="empty-detail">No open support gaps have been added yet.</p>}</div>
-          <Link className="button button-lime support-cta" href="/auth/sign-up">Create an account to support</Link><p className="support-note">Supporting on ProFund begins with a conversation. No payment is taken on this page.</p>
+          <OfferForm projectId={project.id} gaps={project.resourceGaps} />
         </aside>
       </section>
     </main>
