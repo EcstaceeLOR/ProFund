@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AccountHeader } from "@/components/account-header";
 import { ProfileForm } from "@/components/profile-form";
-import { SignOutButton } from "@/components/sign-out-button";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -12,10 +11,5 @@ export default async function ProfilePage() {
   if (!user) redirect("/auth/sign-in");
   const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
 
-  return (
-    <main>
-      <header className="site-header"><Link className="brand" href="/">ProFund<span>.</span></Link><nav className="top-nav" aria-label="Account navigation"><Link href="/dashboard">Dashboard</Link><Link href="/projects">Discover projects</Link></nav><SignOutButton /></header>
-      <section className="page-wrap profile-page"><p className="eyebrow">ACCOUNT / PROFILE</p><h1>Make your profile useful.</h1><p className="lede">Keep the details that help ProFund connect you with the right people and projects.</p><ProfileForm initialProfile={profile} /></section>
-    </main>
-  );
+  return <main><AccountHeader /><section className="page-wrap profile-page"><p className="eyebrow">ACCOUNT / PROFILE</p><h1>Make your profile useful.</h1><p className="lede">Keep the details that help ProFund connect you with the right people and projects.</p><ProfileForm initialProfile={profile} /></section></main>;
 }

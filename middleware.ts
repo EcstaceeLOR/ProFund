@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const isProtected = ["/dashboard", "/profile", "/onboarding"].some((path) => request.nextUrl.pathname.startsWith(path));
+  const isProtected = ["/dashboard", "/profile", "/onboarding", "/projects/new"].some((path) => request.nextUrl.pathname.startsWith(path)) || /\/edit(?:\/|$)/.test(request.nextUrl.pathname);
 
   if (!url || !anonKey) return NextResponse.next();
 
@@ -36,5 +36,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/profile/:path*", "/onboarding/:path*", "/auth/:path*"],
+  matcher: ["/dashboard/:path*", "/profile/:path*", "/onboarding/:path*", "/projects/new/:path*", "/projects/:id/edit/:path*", "/auth/:path*"],
 };
