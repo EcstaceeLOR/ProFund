@@ -92,13 +92,13 @@ The health endpoint is available at `GET /health` and returns a small JSON statu
 
 ## Authentication setup
 
-Authentication uses Supabase Auth with the project database. Add the Supabase project URL and anonymous key to `.env.local`, then apply `db/001_initial_schema.sql` followed by `db/002_auth_profiles.sql` in the Supabase SQL editor or migration runner. Configure the same `/auth/callback` URL in Supabase Auth.
+Authentication uses Supabase Auth with the project database. Add the Supabase project URL and anonymous key to `.env.local`, then apply `db/001_initial_schema.sql`, `db/002_auth_profiles.sql`, and `db/003_public_discovery.sql` in the Supabase SQL editor or migration runner. Configure the same `/auth/callback` URL in Supabase Auth.
 
 The application intentionally does not fake authentication when these variables are missing. Auth screens show a setup message, and protected routes remain unavailable until the provider is configured.
 
-## Database foundation
+## Public discovery
 
-The initial Postgres schema lives in `db/001_initial_schema.sql`. It is intentionally provider-neutral so the authentication and database provider can be connected in the next issue without rewriting the product model. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.
+The public `/projects` catalogue reads only published projects from Supabase and supports text search, research-area filters, and resource-gap filters. Each project has a public detail page showing the researcher affiliation, verification state, open gaps, expected impact, and published milestones. `db/003_public_discovery.sql` enables the RLS policies that keep drafts private while allowing public discovery of published work. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.
 
 ## Deployment
 
