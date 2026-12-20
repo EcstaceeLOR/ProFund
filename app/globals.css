@@ -1,0 +1,110 @@
+:root {
+  --black: #080808;
+  --lime: #d4ff3d;
+  --paper: #fbfaf5;
+  --muted: #70706b;
+  --line: #deddd6;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.site-header {
+  align-items: center;
+  background: var(--black);
+  color: var(--paper);
+  display: flex;
+  gap: 2rem;
+  min-height: 70px;
+  padding: 0 4vw;
+}
+
+.brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.05em; }
+.brand span { color: var(--lime); }
+.top-nav { display: flex; flex: 1; gap: 2rem; margin-left: 3rem; }
+.top-nav a { color: #aaa9a2; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.top-nav a:hover, .top-nav a.active { color: var(--lime); }
+
+.page-wrap { margin: 0 auto; max-width: 1240px; padding-left: 4vw; padding-right: 4vw; }
+.hero { align-items: center; display: grid; gap: 4rem; grid-template-columns: 1.05fr 0.95fr; min-height: 620px; padding-bottom: 5rem; padding-top: 5rem; }
+.eyebrow { color: #86a916; font-family: "Courier New", monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 1.3rem; text-transform: uppercase; }
+.hero h1, .page-heading h1, .about-page h1 { font-size: clamp(3.5rem, 8vw, 7rem); letter-spacing: -0.08em; line-height: 0.88; margin: 0; max-width: 760px; }
+.hero h1 em { color: #9cc51f; font-family: Georgia, serif; font-weight: 400; }
+.lede { color: var(--muted); font-size: 1.12rem; line-height: 1.55; margin: 2rem 0 0; max-width: 610px; }
+.hero-actions { align-items: center; display: flex; gap: 1.5rem; margin-top: 2rem; }
+.button { align-items: center; border: 0; display: inline-flex; font-size: 0.82rem; font-weight: 800; gap: 0.6rem; justify-content: center; min-height: 44px; padding: 0 1.2rem; transition: transform 160ms ease, background 160ms ease; }
+.button:hover { transform: translateY(-2px); }
+.button-dark { background: var(--black); color: var(--paper); }
+.button-lime { background: var(--lime); color: var(--black); }
+.button-small { min-height: 37px; padding: 0 1rem; }
+.text-link { border-bottom: 1px solid currentColor; font-size: 0.82rem; font-weight: 800; padding-bottom: 0.3rem; }
+
+.hero-orbit { height: 390px; position: relative; }
+.orbit-core { background: var(--lime); border-radius: 50%; height: 180px; left: 32%; position: absolute; top: 27%; width: 180px; }
+.orbit-core::after { background: var(--black); border-radius: 50%; content: ""; height: 52px; left: 64px; position: absolute; top: 64px; width: 52px; }
+.orbit-ring { border: 1px solid var(--black); border-radius: 50%; height: 280px; left: 18%; position: absolute; top: 14%; transform: rotate(-24deg); width: 280px; }
+.orbit-ring-two { border-color: #b5c17a; height: 350px; left: 8%; top: 5%; transform: rotate(38deg); width: 350px; }
+.orbit-label { font-family: "Courier New", monospace; font-size: 0.64rem; letter-spacing: 0.12em; position: absolute; }
+.orbit-label-one { left: 3%; top: 16%; }
+.orbit-label-two { bottom: 17%; right: 1%; color: #86a916; }
+
+.signal-strip { background: var(--black); color: var(--lime); display: grid; font-family: "Courier New", monospace; font-size: 0.74rem; font-weight: 700; grid-template-columns: repeat(4, 1fr); letter-spacing: 0.12em; padding: 1.5rem 4vw; text-align: center; }
+.principles { padding-bottom: 7rem; padding-top: 7rem; }
+.section-intro h2, .cta-band h2 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -0.07em; line-height: 0.95; margin: 0; max-width: 680px; }
+.principle-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; }
+.principle { border-top: 2px solid var(--black); padding: 1.2rem 0; }
+.principle-number { color: #9cc51f; font-family: "Courier New", monospace; font-size: 0.72rem; font-weight: 700; }
+.principle h3 { font-size: 1.15rem; letter-spacing: -0.04em; margin: 2.2rem 0 0.75rem; }
+.principle p { color: var(--muted); line-height: 1.55; margin: 0; }
+.cta-band { align-items: flex-end; background: var(--black); color: var(--paper); display: flex; gap: 2rem; justify-content: space-between; margin-bottom: 4rem; margin-top: 0; padding-bottom: 3rem; padding-top: 3rem; }
+.cta-band .eyebrow { color: var(--lime); }
+.cta-band h2 { color: var(--paper); }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; font-family: "Courier New", monospace; font-size: 0.72rem; justify-content: space-between; padding-bottom: 2rem; padding-top: 1.2rem; }
+
+.page-heading { padding-bottom: 2rem; padding-top: 5rem; }
+.page-heading h1, .about-page h1 { font-size: clamp(3.2rem, 7vw, 6.5rem); }
+.filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.5rem; }
+.filter { background: transparent; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; font: inherit; font-size: 0.78rem; padding: 0.65rem 1rem; }
+.filter.active, .filter:hover { background: var(--black); border-color: var(--black); color: var(--paper); }
+.project-grid { display: grid; gap: 1rem; grid-template-columns: 1.4fr 1fr 1fr; padding-bottom: 6rem; }
+.project-card { border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 340px; padding: 1.25rem; }
+.project-card-featured { background: var(--black); border-color: var(--black); color: var(--paper); }
+.project-card-top { color: #86a916; display: flex; font-family: "Courier New", monospace; font-size: 0.68rem; justify-content: space-between; letter-spacing: 0.08em; text-transform: uppercase; }
+.project-card h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); letter-spacing: -0.07em; line-height: 0.95; margin: 4rem 0 1rem; }
+.project-card p { color: var(--muted); margin: 0; }
+.project-card-featured p { color: #c1c1bb; }
+.project-gap { border-top: 1px solid currentColor; display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; padding-top: 1rem; }
+.project-gap span { color: #86a916; font-family: "Courier New", monospace; font-size: 0.65rem; }
+.project-gap strong { font-size: 0.9rem; }
+.project-card .text-link { align-self: flex-start; margin-top: 1.4rem; }
+
+.about-page { max-width: 1040px; padding-bottom: 8rem; padding-top: 7rem; }
+.about-copy { display: grid; gap: 2rem; grid-template-columns: repeat(2, 1fr); margin: 4rem 0; max-width: 800px; }
+.about-copy p { color: var(--muted); font-size: 1.1rem; line-height: 1.6; margin: 0; }
+.error-shell { margin: 0 auto; max-width: 680px; padding: 12rem 2rem; }
+.error-shell h1 { font-size: clamp(2.8rem, 6vw, 5rem); letter-spacing: -0.07em; line-height: 0.92; margin: 0; }
+.error-shell p:not(.eyebrow) { color: var(--muted); line-height: 1.6; margin: 1.5rem 0 2rem; }
+
+@media (max-width: 760px) {
+  .site-header { gap: 1rem; padding: 0 1.2rem; }
+  .top-nav { gap: 1rem; margin-left: auto; }
+  .top-nav a:first-child { display: none; }
+  .hero { display: block; min-height: auto; padding-bottom: 4rem; padding-top: 4rem; }
+  .hero h1, .page-heading h1, .about-page h1 { font-size: 4rem; }
+  .hero-orbit { height: 300px; margin-top: 2rem; }
+  .principle-grid, .project-grid, .about-copy { grid-template-columns: 1fr; }
+  .signal-strip { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .cta-band { align-items: flex-start; flex-direction: column; }
+}
