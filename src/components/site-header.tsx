@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { AccountHeader } from "@/components/account-header";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  try {
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) return <AccountHeader />;
+  } catch {
+    // Public pages remain available when auth is not configured.
+  }
+
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="ProFund home">

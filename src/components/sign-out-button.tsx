@@ -12,5 +12,5 @@ export function SignOutButton() {
     router.refresh();
   }
 
-  return <button className="text-link button-reset" onClick={signOut} type="button">Sign out</button>;
+  return <button className="text-link button-reset header-sign-out" onClick={signOut} type="button">Sign out</button>;
 }
