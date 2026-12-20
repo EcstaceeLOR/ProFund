@@ -171,6 +171,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .offer-decision { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .button-outline { background: transparent; border: 1px solid var(--black); color: var(--black); }
 .offer-decision .form-message { flex-basis: 100%; }
+.verification-dashboard { margin-top: 5rem; }
+.verification-status-pill { font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.08em; padding: 0.5rem 0.65rem; text-transform: uppercase; }
+.verification-status-not_started, .verification-status-submitted { background: #f1f0e6; color: var(--muted); }
+.verification-status-needs_changes { background: #fff0cf; color: #835a00; }
+.verification-status-verified { background: var(--lime); color: var(--black); }
+.verification-status-rejected { background: #fff0ef; color: #9b3c35; }
+.verification-private-note { color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin: 1rem 0; max-width: 700px; }
+.verification-review-note { background: #fff0cf; color: #835a00; font-size: 0.8rem; line-height: 1.5; padding: 0.8rem; }
+.verification-form { border-top: 1px solid var(--line); display: grid; gap: 1rem; margin-top: 1.5rem; max-width: 760px; padding-top: 1.2rem; }
+.verification-form label, .verification-review-actions label { display: grid; font-size: 0.78rem; font-weight: 800; gap: 0.45rem; }
+.verification-form input, .verification-form select, .verification-form textarea, .verification-review-actions textarea { background: white; border: 1px solid var(--line); border-radius: 0; color: var(--black); font: inherit; min-height: 44px; padding: 0.7rem; width: 100%; }
+.verification-form textarea, .verification-review-actions textarea { resize: vertical; }
+.verification-form input:focus, .verification-form select:focus, .verification-form textarea:focus, .verification-review-actions textarea:focus { border-color: #92b500; outline: 2px solid rgba(212, 255, 61, 0.5); outline-offset: 1px; }
+.verification-form .button { cursor: pointer; justify-self: start; }
+.success-message { background: #edf5d4; color: #3d5712; font-size: 0.82rem; padding: 0.8rem; }
+.verification-queue { display: grid; gap: 1rem; margin-top: 1rem; }
+.verification-queue-card { border: 1px solid var(--line); padding: 1.3rem; }
+.verification-queue-heading { align-items: start; display: flex; gap: 1rem; justify-content: space-between; }
+.verification-queue-heading h3 { font-size: 1.5rem; letter-spacing: -0.05em; margin: 0.5rem 0 0.3rem; }
+.verification-queue-heading p, .verification-queue-card > p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin: 0.5rem 0; }
+.verification-queue-heading > span { color: var(--muted); font-size: 0.8rem; }
+.verification-queue-card > .text-link { display: inline-block; margin: 0.6rem 0 1rem; }
+.verification-review-actions { border-top: 1px solid var(--line); display: grid; gap: 0.8rem; padding-top: 1rem; }
+.verification-review-actions > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .empty-detail { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .explorer-panel { background: #f4f3ed; border-left: 3px solid var(--lime); margin-top: 4rem; padding: 1.5rem; }
 .explorer-heading { align-items: flex-end; display: flex; gap: 2rem; justify-content: space-between; }
