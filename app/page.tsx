@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { ArrowUpRight, BadgeCheck, Database, FlaskConical, MoveUpRight, Sparkles } from "lucide-react";
 
 const principles = [
-  ["01", "Verified before amplified", "Affiliation and evidence make promising research easier to trust."],
-  ["02", "Support is more than money", "Datasets, equipment, credits, mentorship, and expertise can close a gap."],
-  ["03", "Progress has a proof point", "Accepted support connects to milestones so momentum stays visible."],
+  { number: "01", title: "Verified before amplified", body: "Affiliation and evidence make promising research easier to trust.", icon: BadgeCheck },
+  { number: "02", title: "Support is more than money", body: "Datasets, equipment, credits, mentorship, and expertise can close a gap.", icon: Database },
+  { number: "03", title: "Progress has a proof point", body: "Accepted support connects to milestones so momentum stays visible.", icon: FlaskConical },
 ];
 
 export default function HomePage() {
@@ -14,7 +15,7 @@ export default function HomePage() {
 
       <section className="hero page-wrap">
         <div className="hero-copy">
-          <p className="eyebrow">RESEARCH OPPORTUNITY NETWORK / NIGERIA</p>
+          <p className="eyebrow hero-kicker"><span className="live-dot" /> RESEARCH OPPORTUNITY NETWORK / NIGERIA</p>
           <h1>
             Research <em>worth</em> backing.
           </h1>
@@ -23,19 +24,18 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="button button-dark" href="/projects">
-              Discover projects <span aria-hidden="true">-&gt;</span>
+              Discover projects <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
             <Link className="text-link" href="/about">
               Why ProFund
             </Link>
           </div>
         </div>
-        <div className="hero-orbit" aria-hidden="true">
-          <div className="orbit-core" />
-          <div className="orbit-ring orbit-ring-one" />
-          <div className="orbit-ring orbit-ring-two" />
-          <span className="orbit-label orbit-label-one">EVIDENCE</span>
-          <span className="orbit-label orbit-label-two">IMPACT</span>
+        <div className="hero-showcase" aria-label="How research finds support">
+          <div className="showcase-top"><span>PROFUND / FIELD NOTES 001</span><MoveUpRight size={19} aria-hidden="true" /></div>
+          <div className="showcase-symbol" aria-hidden="true"><Sparkles size={64} strokeWidth={1.4} /></div>
+          <div className="showcase-title">An idea is<br /><em>only the start.</em></div>
+          <div className="showcase-bottom"><span>01 / PUBLISH THE WORK</span><span>02 / FIND THE PEOPLE</span><span>03 / MOVE IT FORWARD</span></div>
         </div>
       </section>
 
@@ -52,9 +52,9 @@ export default function HomePage() {
           <h2>Make the next step clear.</h2>
         </div>
         <div className="principle-grid">
-          {principles.map(([number, title, body]) => (
+          {principles.map(({ number, title, body, icon: Icon }) => (
             <article className="principle" key={number}>
-              <span className="principle-number">{number}</span>
+              <div className="principle-top"><span className="principle-number">{number}</span><Icon size={24} strokeWidth={1.6} aria-hidden="true" /></div>
               <h3>{title}</h3>
               <p>{body}</p>
             </article>
@@ -68,7 +68,7 @@ export default function HomePage() {
           <h2>Bring a resource. Find a project. Close a gap.</h2>
         </div>
         <Link className="button button-lime" href="/projects">
-          Start exploring <span aria-hidden="true">-&gt;</span>
+          Start exploring <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </section>
 
