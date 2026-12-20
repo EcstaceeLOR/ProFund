@@ -12,7 +12,16 @@ export async function POST(request: Request) {
   if (parsed.error || !parsed.input) return NextResponse.json({ error: parsed.error }, { status: 400 });
   const { data: existing } = await supabase.from("verification_requests").select("id,status").eq("researcher_id", user.id).in("status", ["submitted", "needs_changes"]).maybeSingle();
   if (existing) return NextResponse.json({ error: "You already have a request awaiting review. Update it after the reviewer responds." }, { status: 409 });
-  const { error } = await supabase.from("verification_requests").insert({ researcher_id: user.id, ...parsed.input });
+  const { institution, department, supervisorName, evidenceType, evidenceUrl, researcherNote } = parsed.input;
+  const { error } = await supabase.from("verification_requests").insert({
+    researcher_id: user.id,
+    institution,
+    department,
+    supervisor_name: supervisorName,
+    evidence_type: evidenceType,
+    evidence_url: evidenceUrl,
+    researcher_note: researcherNote,
+  });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true }, { status: 201 });
 }
