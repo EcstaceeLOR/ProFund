@@ -9,7 +9,7 @@ function loadTs(relativePath) {
   const js = ts.transpile(source, { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 });
   const module = { exports: {} };
   const localRequire = (name) => {
-    if (name === "@/lib/project-constants") return require("../src/lib/project-constants.ts");
+    if (name === "@/lib/project-constants") return loadTs("src/lib/project-constants.ts");
     if (name === "@/lib/supabase/server") return { createClient: () => { throw new Error("Database access is outside parser tests."); } };
     return require(name);
   };
