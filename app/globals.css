@@ -196,6 +196,40 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .dashboard-card-dark { background: var(--black); color: var(--paper); }
 .dashboard-card-dark p { color: #b8b8b1; }
 .dashboard-empty { margin-top: 3rem; max-width: 600px; }
+.project-editor-page { padding-bottom: 8rem; padding-top: 5rem; }
+.project-editor-page > h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.08em; line-height: 0.9; margin: 0; max-width: 760px; }
+.project-editor-page > .lede { margin-bottom: 4rem; max-width: 680px; }
+.editor-heading-row { align-items: flex-end; display: flex; gap: 2rem; justify-content: space-between; }
+.editor-heading-row .lede { margin-bottom: 4rem; }
+.editor-status { border: 1px solid var(--line); color: var(--muted); font-family: "Courier New", monospace; font-size: 0.68rem; letter-spacing: 0.08em; margin-bottom: 4.2rem; padding: 0.55rem 0.7rem; text-transform: uppercase; }
+.editor-status-published { background: var(--lime); border-color: var(--lime); color: var(--black); }
+.project-form { border-top: 1px solid var(--line); display: grid; gap: 0; max-width: 900px; }
+.project-form-section { border-bottom: 1px solid var(--line); display: grid; gap: 1.2rem; padding: 2rem 0 3rem; }
+.form-section-heading { align-items: flex-start; display: flex; justify-content: space-between; margin-bottom: 0.8rem; }
+.form-section-heading .eyebrow { margin-bottom: 0.4rem; }
+.form-section-heading > span, .form-section-heading div > span { color: var(--muted); font-size: 0.78rem; }
+.project-form label { display: grid; font-size: 0.78rem; font-weight: 800; gap: 0.45rem; max-width: 760px; }
+.project-form input, .project-form select, .project-form textarea { background: white; border: 1px solid var(--line); border-radius: 0; color: var(--black); font: inherit; min-height: 46px; padding: 0.75rem; width: 100%; }
+.project-form textarea { resize: vertical; }
+.project-form input:focus, .project-form select:focus, .project-form textarea:focus { border-color: #92b500; outline: 2px solid rgba(212, 255, 61, 0.5); outline-offset: 1px; }
+.form-add-button { border-bottom: 1px solid currentColor; font-size: 0.78rem; font-weight: 800; padding: 0 0 0.3rem; }
+.repeatable-list { display: grid; gap: 1rem; }
+.repeatable-item { background: #f4f3ed; border-left: 3px solid var(--lime); display: grid; gap: 1rem; padding: 1.2rem; }
+.repeatable-item-top { align-items: center; display: flex; justify-content: space-between; }
+.repeatable-number { color: #86a916; font-family: "Courier New", monospace; font-size: 0.72rem; font-weight: 700; }
+.remove-button { color: var(--muted); font-size: 0.7rem; text-decoration: underline; }
+.project-form-actions { display: flex; gap: 0.7rem; padding-top: 2rem; }
+.project-form-actions button { cursor: pointer; }
+.project-form-actions button:disabled { cursor: wait; opacity: 0.65; }
+.project-form-note { color: var(--muted); font-size: 0.75rem; line-height: 1.5; margin: 0; padding-bottom: 1rem; }
+.dashboard-section-heading { align-items: flex-end; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin-top: 5rem; padding-bottom: 1rem; }
+.dashboard-section-heading h2 { font-size: clamp(2.2rem, 4vw, 4rem); letter-spacing: -0.07em; line-height: 0.9; margin: 0; }
+.owned-project-list { border-bottom: 1px solid var(--line); }
+.owned-project { align-items: center; border-top: 1px solid var(--line); display: flex; gap: 2rem; justify-content: space-between; padding: 1.4rem 0; }
+.owned-project h3 { font-size: 1.4rem; letter-spacing: -0.05em; margin: 0.5rem 0; }
+.owned-project p { color: var(--muted); font-family: "Courier New", monospace; font-size: 0.68rem; margin: 0; text-transform: uppercase; }
+.owned-project-actions { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: flex-end; }
+.dashboard-empty-inline { margin-top: 0; max-width: none; }
 
 @media (max-width: 760px) {
   .site-header { gap: 1rem; padding: 0 1.2rem; }
@@ -222,4 +256,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .project-detail-layout { padding-top: 2.5rem; }
   .support-panel { margin-top: 3.5rem; }
   .discover-empty { padding: 2rem 1.3rem; }
+  .editor-heading-row { display: block; }
+  .editor-status { display: inline-block; margin-bottom: 2rem; }
+  .project-form-actions { flex-direction: column; }
+  .project-form-actions .button { width: 100%; }
+  .owned-project { align-items: flex-start; flex-direction: column; }
+  .owned-project-actions { justify-content: flex-start; }
+  .dashboard-section-heading { align-items: flex-start; flex-direction: column; gap: 1.2rem; }
 }

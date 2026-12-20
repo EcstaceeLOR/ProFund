@@ -1,16 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
+import { resourceKinds, type ResourceKind } from "@/lib/project-constants";
 
-export const resourceKinds = [
-  "funding",
-  "dataset",
-  "equipment",
-  "lab_access",
-  "cloud_credits",
-  "mentorship",
-  "expertise",
-] as const;
-
-export type ResourceKind = (typeof resourceKinds)[number];
+export { resourceKinds, labelResourceKind } from "@/lib/project-constants";
+export type { ResourceKind } from "@/lib/project-constants";
 
 export type PublicProject = {
   id: string;
@@ -25,6 +17,8 @@ export type PublicProject = {
   milestones: Array<{ id: string; title: string; dueDate: string | null; status: string }>;
 };
 
+export type OwnedProject = PublicProject & { status: "draft" | "published" | "archived" };
+
 type RelatedRecord = Record<string, unknown>;
 type RawProject = RelatedRecord & {
   id: string;
@@ -37,6 +31,7 @@ type RawProject = RelatedRecord & {
   profiles: RelatedRecord | RelatedRecord[] | null;
   resource_gaps: RelatedRecord[] | null;
   milestones: RelatedRecord[] | null;
+  status?: string;
 };
 
 function firstRecord(value: RelatedRecord | RelatedRecord[] | null | undefined) {
@@ -106,9 +101,16 @@ export async function getPublicProject(id: string) {
   } catch { return null; }
 }
 
-export function labelResourceKind(kind: string) {
-  const label = kind.replaceAll("_", " ");
-  return label.charAt(0).toUpperCase() + label.slice(1);
+export async function getOwnedProject(id: string, ownerId: string): Promise<OwnedProject | null> {
+  if (!isConfigured()) return null;
+  try {
+    const supabase = createClient();
+    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,status,profiles:owner_id(full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status)").eq("id", id).eq("owner_id", ownerId).maybeSingle();
+    if (error || !data) return null;
+    const project = normalizeProject(data as unknown as RawProject);
+    return { ...project, status: (asString((data as Record<string, unknown>).status, "draft") as OwnedProject["status"]) };
+  } catch { return null; }
 }
+
 export function formatTargetAmount(amount: number | null) { if (!amount) return null; return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(amount); }
 export function formatDate(value: string | null) { if (!value) return "Date to be confirmed"; return new Intl.DateTimeFormat("en-NG", { month: "short", day: "numeric", year: "numeric" }).format(new Date(value)); }
