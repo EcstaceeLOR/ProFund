@@ -1,2 +1,73 @@
 # ProFund
-ProFund connects verified student researchers with sponsors offering funding, datasets, infrastructure, and mentorship to bring innovative research ideas to life.
+
+> Great research ideas should not die because their creators lack resources.
+
+ProFund is a verified research opportunity network for Nigerian students and researchers. It connects credible academic projects with people and organisations that can provide funding, datasets, equipment, cloud credits, mentorship, and specialist support.
+
+The product is built around one simple question:
+
+**What is this research trying to achieve, what does it need next, and who can help?**
+
+## What ProFund will do
+
+- Help researchers create a credible public research profile.
+- Verify a researcher's institution, supervisor, or project evidence.
+- Let researchers publish projects with clear resource gaps and milestones.
+- Help supporters discover projects by topic, institution, impact, and support type.
+- Let supporters make specific offers instead of vague promises.
+- Track accepted support and project milestones publicly and responsibly.
+- Turn completed work into a lasting research and impact portfolio.
+
+## MVP boundaries
+
+The first release is a working matching and accountability product, not an investment platform or payment processor.
+
+- Funding pledges are recorded as support intentions until a regulated payment flow is added.
+- Datasets and documents must be shared with appropriate permission and licensing.
+- Verification is evidence-based and reviewed by the ProFund team; it is not an automatic guarantee of research quality.
+- We will ship a focused workflow end to end before adding broad marketplace features.
+
+## Core user journeys
+
+### Researcher
+
+1. Create a profile and submit verification evidence.
+2. Publish a research project and describe its resource gaps.
+3. Add milestones and evidence requirements.
+4. Review and accept supporter offers.
+5. Post progress updates and publish outcomes.
+
+### Supporter
+
+1. Browse verified projects.
+2. Filter by research area and the kind of help they can provide.
+3. Review the project's evidence, milestones, and open gaps.
+4. Make a specific offer: funding, dataset, equipment, credits, or mentorship.
+5. Follow the project and see the evidence of progress.
+
+## Product principles
+
+- **Trust is visible:** verification and evidence are first-class product content.
+- **Support is broader than money:** useful resources count too.
+- **Progress is accountable:** every accepted offer should have a next proof point.
+- **Simple beats clever:** clean flows and dependable data matter more than unnecessary complexity.
+- **Privacy and consent are non-negotiable:** especially for research data and identity evidence.
+
+## Build plan
+
+The GitHub issue backlog is the source of truth for implementation. We are prioritising the following order:
+
+1. Production foundation and deployment baseline.
+2. Authentication, roles, and researcher/supporter profiles.
+3. Researcher verification workflow.
+4. Project publishing and public discovery.
+5. Supporter offers and milestone tracking.
+6. Moderation, privacy, accessibility, tests, and production hardening.
+
+## Status
+
+Active build for Zura Hack. The repository is being developed as a working product with real persistence and real user journeys, not a collection of static screens.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
