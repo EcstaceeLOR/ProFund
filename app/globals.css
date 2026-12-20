@@ -141,6 +141,36 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gap-item b { font-size: 0.82rem; }
 .support-cta { margin-top: 1.5rem; width: 100%; }
 .support-note { color: #85857e; font-size: 0.7rem; line-height: 1.45; margin: 1rem 0 0; text-align: center; }
+.offer-form { border-top: 1px solid #353535; display: grid; gap: 1rem; margin-top: 2rem; padding-top: 1.4rem; }
+.offer-form .form-section-heading { margin-bottom: 0.4rem; }
+.offer-form label { color: var(--paper); display: grid; font-size: 0.76rem; font-weight: 800; gap: 0.45rem; }
+.offer-form input, .offer-form select, .offer-form textarea { background: #171717; border: 1px solid #3b3b3b; border-radius: 0; color: var(--paper); font: inherit; min-height: 44px; padding: 0.7rem; width: 100%; }
+.offer-form textarea { resize: vertical; }
+.offer-form input:focus, .offer-form select:focus, .offer-form textarea:focus { border-color: var(--lime); outline: 2px solid rgba(212, 255, 61, 0.35); outline-offset: 1px; }
+.offer-form .field-hint { color: #85857e; font-weight: 400; }
+.offer-form .button { cursor: pointer; margin-top: 0.35rem; width: 100%; }
+.offer-form .button:disabled { cursor: wait; opacity: 0.65; }
+.offer-form .form-message { background: #33201e; color: #ffb7af; }
+.offer-form .form-message a { color: var(--lime); font-weight: 800; }
+.offer-success { border-top: 1px solid #353535; margin-top: 2rem; padding-top: 1.4rem; }
+.offer-success h3 { font-size: 1.35rem; letter-spacing: -0.04em; margin: 0.8rem 0 0.5rem; }
+.offer-success p { color: #b8b8b1; font-size: 0.8rem; line-height: 1.5; margin: 0 0 1rem; }
+.dashboard-offers { margin-top: 5rem; }
+.offer-dashboard-list { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 1rem; }
+.offer-dashboard-card { border: 1px solid var(--line); padding: 1.3rem; }
+.offer-dashboard-top { align-items: flex-start; display: flex; gap: 1rem; justify-content: space-between; }
+.offer-dashboard-card h3 { font-size: 1.35rem; letter-spacing: -0.05em; margin: 0.5rem 0 0; }
+.offer-status { font-family: "Courier New", monospace; font-size: 0.65rem; letter-spacing: 0.07em; padding: 0.45rem 0.55rem; text-transform: uppercase; }
+.offer-status-pending { background: #f1f0e6; color: var(--muted); }
+.offer-status-accepted { background: var(--lime); color: var(--black); }
+.offer-status-declined, .offer-status-withdrawn { background: #fff0ef; color: #9b3c35; }
+.offer-person { color: #86a916 !important; font-family: "Courier New", monospace; font-size: 0.68rem !important; text-transform: uppercase; }
+.offer-dashboard-card > p:not(.offer-person):not(.offer-response) { color: var(--muted); line-height: 1.5; }
+.offer-amount { display: block; font-size: 1rem; margin: 0.8rem 0; }
+.offer-response { background: #f4f3ed; color: var(--muted); font-size: 0.78rem; line-height: 1.4; padding: 0.7rem; }
+.offer-decision { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.button-outline { background: transparent; border: 1px solid var(--black); color: var(--black); }
+.offer-decision .form-message { flex-basis: 100%; }
 .empty-detail { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .explorer-panel { background: #f4f3ed; border-left: 3px solid var(--lime); margin-top: 4rem; padding: 1.5rem; }
 .explorer-heading { align-items: flex-end; display: flex; gap: 2rem; justify-content: space-between; }
@@ -346,4 +376,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .explorer-heading { align-items: flex-start; flex-direction: column; }
   .explorer-heading .button { width: 100%; }
   .explorer-signals { grid-template-columns: 1fr; }
+  .offer-dashboard-list { grid-template-columns: 1fr; }
+  .offer-dashboard-top { align-items: flex-start; flex-direction: column; }
 }
