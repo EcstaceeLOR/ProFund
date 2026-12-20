@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { ResearchExplorer } from "@/components/research-explorer";
 import { OfferForm } from "@/components/offer-form";
+import { ReportProject } from "@/components/activity-actions";
 import { formatDate, formatTargetAmount, getPublicProject, labelResourceKind } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +38,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
         <aside className="support-panel"><p className="eyebrow">OPEN GAPS / {project.resourceGaps.length}</p><h2>What this work needs next.</h2><p className="support-panel-copy">Support can be practical, financial, or expertise-led. Every offer starts with a clear gap.</p>
           <div className="gap-list">{project.resourceGaps.length ? project.resourceGaps.map((gap) => <div className="gap-item" key={gap.id}><div><strong>{labelResourceKind(gap.kind)}</strong><span>{gap.status}</span></div><p>{gap.description}</p>{formatTargetAmount(gap.targetAmount) && <b>{formatTargetAmount(gap.targetAmount)}</b>}</div>) : <p className="empty-detail">No open support gaps have been added yet.</p>}</div>
           <OfferForm projectId={project.id} gaps={project.resourceGaps} />
+          <ReportProject projectId={project.id} />
         </aside>
       </section>
     </main>

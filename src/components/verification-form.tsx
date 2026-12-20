@@ -9,7 +9,7 @@ export function VerificationForm({ latest }: { latest?: VerificationRequest }) {
   const [institution, setInstitution] = useState(latest?.institution ?? "");
   const [department, setDepartment] = useState(latest?.department ?? "");
   const [supervisorName, setSupervisorName] = useState(latest?.supervisorName ?? "");
-  const [evidenceType, setEvidenceType] = useState(latest?.evidenceType ?? "institution_email");
+  const [evidenceType, setEvidenceType] = useState<string>(latest?.evidenceType ?? "institution_email");
   const [evidenceUrl, setEvidenceUrl] = useState(latest?.evidenceUrl ?? "");
   const [researcherNote, setResearcherNote] = useState(latest?.researcherNote ?? "");
   const [message, setMessage] = useState("");

@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   const organisation = typeof body.organisation === "string" ? body.organisation.trim() : null;
   const bio = typeof body.bio === "string" ? body.bio.trim() : null;
   const focusAreas = Array.isArray(body.focusAreas) ? body.focusAreas.filter((item: unknown): item is string => typeof item === "string").slice(0, 12) : [];
+  const isPublic = typeof body.isPublic === "boolean" ? body.isPublic : true;
 
   if (!fullName || !allowedRoles.has(role)) {
     return NextResponse.json({ error: "Full name and a valid role are required." }, { status: 400 });
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
     organisation,
     bio,
     focus_areas: focusAreas,
+    is_public: isPublic,
     updated_at: new Date().toISOString(),
   }, { onConflict: "id" });
 

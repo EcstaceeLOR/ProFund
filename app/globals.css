@@ -188,7 +188,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .success-message { background: #edf5d4; color: #3d5712; font-size: 0.82rem; padding: 0.8rem; }
 .verification-queue { display: grid; gap: 1rem; margin-top: 1rem; }
 .verification-queue-card { border: 1px solid var(--line); padding: 1.3rem; }
-.verification-queue-heading { align-items: start; display: flex; gap: 1rem; justify-content: space-between; }
+.verification-queue-heading { align-items: flex-start; display: flex; gap: 1rem; justify-content: space-between; }
 .verification-queue-heading h3 { font-size: 1.5rem; letter-spacing: -0.05em; margin: 0.5rem 0 0.3rem; }
 .verification-queue-heading p, .verification-queue-card > p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin: 0.5rem 0; }
 .verification-queue-heading > span { color: var(--muted); font-size: 0.8rem; }
@@ -317,6 +317,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .profile-page h1, .dashboard-page h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.08em; line-height: 0.9; margin: 0; }
 .profile-page .lede { margin-bottom: 3rem; }
 .profile-page .profile-form { max-width: 620px; }
+.privacy-choice { align-items: center; display: flex !important; flex-direction: row; gap: 0.7rem !important; }
+.privacy-choice input { min-height: 18px; width: 18px; }
+.activity-section { margin-top: 4rem; }
+.activity-list { border-bottom: 1px solid var(--line); }
+.activity-item { align-items: flex-start; border-top: 1px solid var(--line); display: flex; gap: 1rem; justify-content: space-between; padding: 1rem 0; }
+.activity-unread { border-left: 3px solid var(--lime); padding-left: 0.8rem; }
+.activity-item strong { font-size: 1rem; }
+.activity-item p { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.activity-item .button-reset { cursor: pointer; flex-shrink: 0; }
+.report-control { border-top: 1px solid #353535; margin-top: 1.5rem; padding-top: 1rem; }
+.report-control > button { color: #b8b8b1; cursor: pointer; }
+.report-control form { display: grid; gap: 0.8rem; margin-top: 1rem; }
+.report-control label { display: grid; font-size: 0.75rem; gap: 0.4rem; }
+.report-control select, .report-control textarea { background: #171717; border: 1px solid #3b3b3b; color: var(--paper); font: inherit; padding: 0.6rem; }
+.report-control form .button { justify-self: start; }
+.report-review { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 360px; }
+.report-review textarea { border: 1px solid var(--line); font: inherit; padding: 0.5rem; width: 100%; }
 .dashboard-page { padding-bottom: 7rem; padding-top: 5rem; }
 .dashboard-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
 .dashboard-card, .dashboard-empty { border: 1px solid var(--line); min-height: 230px; padding: 1.5rem; }

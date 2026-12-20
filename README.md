@@ -92,7 +92,7 @@ The health endpoint is available at `GET /health` and returns a small JSON statu
 
 ## Authentication setup
 
-Authentication uses Supabase Auth with the project database. Add the Supabase project URL and anonymous key to `.env.local`, then apply `db/001_initial_schema.sql`, `db/002_auth_profiles.sql`, `db/003_public_discovery.sql`, `db/004_project_authoring.sql`, `db/005_progress_updates.sql`, `db/006_support_offers.sql`, and `db/007_researcher_verification.sql` in the Supabase SQL editor or migration runner. Configure the same `/auth/callback` URL in Supabase Auth.
+Authentication uses Supabase Auth with the project database. Add the Supabase project URL and anonymous key to `.env.local`, then apply `db/001_initial_schema.sql` through `db/008_activity_moderation.sql` in numeric order in the Supabase SQL editor or migration runner. Configure the same `/auth/callback` URL in Supabase Auth.
 
 The application intentionally does not fake authentication when these variables are missing. Auth screens show a setup message, and protected routes remain unavailable until the provider is configured.
 
