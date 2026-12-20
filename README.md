@@ -85,6 +85,7 @@ Useful checks:
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
 
@@ -98,11 +99,11 @@ The application intentionally does not fake authentication when these variables 
 
 ## Public discovery
 
-The public `/projects` catalogue reads only published projects from Supabase and supports text search, research-area filters, and resource-gap filters. Each project has a public detail page showing the researcher affiliation, verification state, open gaps, expected impact, published milestones, evidence links, progress updates, and a transparent Research Potential Explorer. The explorer scores real-world relevance, resource clarity, and execution readiness, then matches public supporter profiles by focus-area overlap. Researchers can create drafts at `/projects/new`, add resource gaps and milestones, publish updates from the edit view, and manage the work from the dashboard. Researchers submit private affiliation evidence from their dashboard; reviewer accounts get a private queue to verify, request changes, or reject. Only the resulting status is shown publicly. Supporters can make non-payment offers for money, datasets, equipment, credits, mentorship, or expertise; researchers can accept or decline them from their dashboard. Each public researcher profile also has an impact portfolio at `/researchers/:id`. `db/003_public_discovery.sql` through `db/007_researcher_verification.sql` enable RLS policies that keep drafts, offers, and evidence private while allowing the right participants to manage them. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.
+The public `/projects` catalogue reads only published projects from Supabase and supports text search, research-area filters, and resource-gap filters. Each project has a public detail page showing the researcher affiliation, verification state, open gaps, expected impact, published milestones, evidence links, progress updates, and a transparent Research Potential Explorer. The explorer scores real-world relevance, resource clarity, and execution readiness, then matches public supporter profiles by focus-area overlap. Researchers can create drafts at `/projects/new`, add resource gaps and milestones, publish updates from the edit view, and manage the work from the dashboard. Researchers submit private affiliation evidence from their dashboard; reviewer accounts get a private queue to verify, request changes, or reject. Only the resulting status is shown publicly. Supporters can make non-payment offers for money, datasets, equipment, credits, mentorship, or expertise; researchers can accept or decline them from their dashboard. Each public researcher profile also has an impact portfolio at `/researchers/:id`. `db/003_public_discovery.sql` through `db/008_activity_moderation.sql` enable RLS policies that keep drafts, offers, and evidence private while allowing the right participants to manage them. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.
 
 ## Deployment
 
-The app is configured as a standard Next.js production build. Set `NEXT_PUBLIC_APP_URL` in the deployment environment, run `npm run build`, and start it with `npm run start`. The CI workflow runs typechecking, linting, and the production build on pushes and pull requests.
+The app is configured as a standard Next.js production build. Set `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the deployment environment before building. Apply all SQL migrations in order and configure the Supabase `/auth/callback` redirect URL. Run `npm run build` and start with `npm run start`. The CI workflow runs typechecking, linting, focused input validation tests, and the production build on pushes and pull requests.
 
 ## License
 
