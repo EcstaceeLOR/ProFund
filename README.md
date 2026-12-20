@@ -90,6 +90,12 @@ npm run build
 
 The health endpoint is available at `GET /health` and returns a small JSON status response suitable for deployment checks.
 
+## Authentication setup
+
+Authentication uses Supabase Auth with the project database. Add the Supabase project URL and anonymous key to `.env.local`, then apply `db/001_initial_schema.sql` followed by `db/002_auth_profiles.sql` in the Supabase SQL editor or migration runner. Configure the same `/auth/callback` URL in Supabase Auth.
+
+The application intentionally does not fake authentication when these variables are missing. Auth screens show a setup message, and protected routes remain unavailable until the provider is configured.
+
 ## Database foundation
 
 The initial Postgres schema lives in `db/001_initial_schema.sql`. It is intentionally provider-neutral so the authentication and database provider can be connected in the next issue without rewriting the product model. `db/seed.sql` is reserved for safe development data and contains no credentials or private evidence.

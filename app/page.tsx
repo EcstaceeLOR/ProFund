@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 
 const principles = [
   ["01", "Verified before amplified", "Affiliation and evidence make promising research easier to trust."],
@@ -9,18 +10,7 @@ const principles = [
 export default function HomePage() {
   return (
     <main>
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="ProFund home">
-          ProFund<span>.</span>
-        </Link>
-        <nav className="top-nav" aria-label="Primary navigation">
-          <Link href="/projects">Discover projects</Link>
-          <Link href="/about">About ProFund</Link>
-        </nav>
-        <Link className="button button-lime button-small" href="/projects">
-          Explore work
-        </Link>
-      </header>
+      <SiteHeader />
 
       <section className="hero page-wrap">
         <div className="hero-copy">
