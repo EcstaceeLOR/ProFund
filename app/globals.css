@@ -142,6 +142,41 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .support-cta { margin-top: 1.5rem; width: 100%; }
 .support-note { color: #85857e; font-size: 0.7rem; line-height: 1.45; margin: 1rem 0 0; text-align: center; }
 .empty-detail { color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+.explorer-panel { background: #f4f3ed; border-left: 3px solid var(--lime); margin-top: 4rem; padding: 1.5rem; }
+.explorer-heading { align-items: flex-end; display: flex; gap: 2rem; justify-content: space-between; }
+.explorer-heading h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.07em; line-height: 0.9; margin: 0; max-width: 520px; }
+.explorer-heading p:not(.eyebrow) { color: var(--muted); font-size: 0.84rem; line-height: 1.5; margin: 1rem 0 0; max-width: 520px; }
+.explorer-heading .button { flex-shrink: 0; cursor: pointer; }
+.explorer-heading .button:disabled { cursor: wait; opacity: 0.65; }
+.explorer-results { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+.explorer-score { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.explorer-score strong { font-size: 4.5rem; letter-spacing: -0.1em; line-height: 0.8; }
+.explorer-score span { color: var(--muted); font-size: 0.75rem; }
+.explorer-score b { background: var(--lime); font-size: 0.7rem; padding: 0.45rem 0.55rem; text-transform: uppercase; }
+.explorer-summary { margin-top: 1.5rem; }
+.explorer-summary h3 { font-size: 1.4rem; letter-spacing: -0.05em; margin: 0; }
+.explorer-summary > p { color: var(--muted); line-height: 1.5; margin: 0.6rem 0 1.2rem; }
+.explorer-paths { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.explorer-paths span, .explorer-next span { color: #86a916; font-family: "Courier New", monospace; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.08em; margin-right: 0.2rem; text-transform: uppercase; }
+.explorer-paths b { background: white; font-size: 0.72rem; padding: 0.45rem 0.55rem; }
+.explorer-signals { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+.explorer-signals article { border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.explorer-signals article > div:first-child { display: flex; justify-content: space-between; }
+.explorer-signals strong { font-size: 0.8rem; }
+.explorer-signals span { color: #86a916; font-family: "Courier New", monospace; font-size: 0.7rem; }
+.signal-track { background: #deddd6; height: 5px; margin-top: 0.65rem; }
+.signal-track i { background: var(--black); display: block; height: 100%; }
+.explorer-signals p { color: var(--muted); font-size: 0.75rem; line-height: 1.4; margin: 0.65rem 0 0; }
+.explorer-next { border-top: 1px solid var(--line); display: grid; gap: 0.5rem; margin-top: 1.5rem; padding-top: 1rem; }
+.explorer-next strong { font-size: 0.9rem; line-height: 1.4; }
+.explorer-matches { border-top: 1px solid var(--line); display: grid; gap: 0.8rem; margin-top: 2rem; padding-top: 1.4rem; }
+.explorer-matches h3 { font-size: 1.4rem; letter-spacing: -0.05em; margin: 0; }
+.match-card { background: white; border: 1px solid var(--line); display: grid; gap: 0.35rem; grid-template-columns: 1fr auto; padding: 0.9rem; }
+.match-card > div { display: grid; gap: 0.2rem; }
+.match-card strong { font-size: 0.9rem; }
+.match-card span, .match-card p { color: var(--muted); font-size: 0.72rem; }
+.match-card b { color: #86a916; font-family: "Courier New", monospace; font-size: 0.7rem; }
+.match-card p { grid-column: 1 / -1; line-height: 1.4; margin: 0.2rem 0 0; }
 .milestone-evidence { color: #789600; font-size: 0.72rem; font-weight: 800; }
 .updates-section { border-top: 1px solid var(--line); margin-top: 4.5rem; padding-top: 1.3rem; }
 .public-update-list { border-top: 1px solid var(--line); margin-top: 2rem; }
@@ -308,4 +343,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .portfolio-hero h1 { font-size: 4rem; }
   .portfolio-stats { gap: 1.5rem; grid-template-columns: 1fr; margin-top: 3rem; }
   .portfolio-grid { grid-template-columns: 1fr; }
+  .explorer-heading { align-items: flex-start; flex-direction: column; }
+  .explorer-heading .button { width: 100%; }
+  .explorer-signals { grid-template-columns: 1fr; }
 }
