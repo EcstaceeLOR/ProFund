@@ -6,12 +6,13 @@ import { labelResourceKind, resourceKinds, type ResourceKind } from "@/lib/proje
 import type { PublicProject } from "@/lib/projects";
 
 type GapInput = { kind: ResourceKind; description: string; targetAmount: string };
-type MilestoneInput = { title: string; dueDate: string };
+type MilestoneStatus = "planned" | "in_progress" | "submitted" | "accepted" | "blocked";
+type MilestoneInput = { title: string; dueDate: string; status: MilestoneStatus; evidenceUrl: string };
 
 type ProjectFormProject = Pick<PublicProject, "id" | "title" | "summary" | "researchArea" | "impactStatement" | "resourceGaps" | "milestones"> & { status?: "draft" | "published" | "archived" };
 
 const emptyGap = (): GapInput => ({ kind: "funding", description: "", targetAmount: "" });
-const emptyMilestone = (): MilestoneInput => ({ title: "", dueDate: "" });
+const emptyMilestone = (): MilestoneInput => ({ title: "", dueDate: "", status: "planned", evidenceUrl: "" });
 
 export function ProjectForm({ initialProject }: { initialProject?: ProjectFormProject | null }) {
   const router = useRouter();
@@ -20,7 +21,7 @@ export function ProjectForm({ initialProject }: { initialProject?: ProjectFormPr
   const [researchArea, setResearchArea] = useState(initialProject?.researchArea ?? "");
   const [impactStatement, setImpactStatement] = useState(initialProject?.impactStatement ?? "");
   const [gaps, setGaps] = useState<GapInput[]>(initialProject?.resourceGaps.map((gap) => ({ kind: gap.kind, description: gap.description, targetAmount: gap.targetAmount?.toString() ?? "" })) ?? [emptyGap()]);
-  const [milestones, setMilestones] = useState<MilestoneInput[]>(initialProject?.milestones.map((milestone) => ({ title: milestone.title, dueDate: milestone.dueDate ?? "" })) ?? [emptyMilestone()]);
+  const [milestones, setMilestones] = useState<MilestoneInput[]>(initialProject?.milestones.map((milestone) => ({ title: milestone.title, dueDate: milestone.dueDate ?? "", status: milestone.status as MilestoneStatus, evidenceUrl: milestone.evidenceUrl ?? "" })) ?? [emptyMilestone()]);
   const [message, setMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
@@ -77,7 +78,7 @@ export function ProjectForm({ initialProject }: { initialProject?: ProjectFormPr
       <section className="project-form-section">
         <div className="form-section-heading"><div><p className="eyebrow">03 / MILESTONES</p><span>Show supporters how progress will look.</span></div><button className="button button-reset form-add-button" type="button" onClick={() => setMilestones((current) => [...current, emptyMilestone()])}>+ Add milestone</button></div>
         <div className="repeatable-list">
-          {milestones.map((milestone, index) => <div className="repeatable-item milestone-input" key={`milestone-${index}`}><div className="repeatable-item-top"><span className="repeatable-number">0{index + 1}</span>{milestones.length > 1 && <button className="button-reset remove-button" type="button" onClick={() => setMilestones((current) => current.filter((_, milestoneIndex) => milestoneIndex !== index))}>Remove</button>}</div><label>Milestone title<input value={milestone.title} onChange={(event) => updateMilestone(index, "title", event.target.value)} placeholder="e.g. Complete field data collection" /></label><label>Target date <span className="field-hint">Optional</span><input type="date" value={milestone.dueDate} onChange={(event) => updateMilestone(index, "dueDate", event.target.value)} /></label></div>)}
+          {milestones.map((milestone, index) => <div className="repeatable-item milestone-input" key={`milestone-${index}`}><div className="repeatable-item-top"><span className="repeatable-number">0{index + 1}</span>{milestones.length > 1 && <button className="button-reset remove-button" type="button" onClick={() => setMilestones((current) => current.filter((_, milestoneIndex) => milestoneIndex !== index))}>Remove</button>}</div><label>Milestone title<input value={milestone.title} onChange={(event) => updateMilestone(index, "title", event.target.value)} placeholder="e.g. Complete field data collection" /></label><label>Target date <span className="field-hint">Optional</span><input type="date" value={milestone.dueDate} onChange={(event) => updateMilestone(index, "dueDate", event.target.value)} /></label><label>Progress status<select value={milestone.status} onChange={(event) => updateMilestone(index, "status", event.target.value)}><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="submitted">Submitted for review</option><option value="accepted">Accepted / complete</option><option value="blocked">Blocked</option></select></label><label>Evidence link <span className="field-hint">Optional</span><input type="url" value={milestone.evidenceUrl} onChange={(event) => updateMilestone(index, "evidenceUrl", event.target.value)} placeholder="https://..." /></label></div>)}
         </div>
       </section>
 

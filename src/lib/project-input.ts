@@ -14,10 +14,13 @@ export type ProjectInput = {
   milestones: Array<{
     title: string;
     dueDate: string | null;
+    status: "planned" | "in_progress" | "submitted" | "accepted" | "blocked";
+    evidenceUrl: string | null;
   }>;
 };
 
 const allowedStatuses = new Set(["draft", "published"]);
+const allowedMilestoneStatuses = new Set(["planned", "in_progress", "submitted", "accepted", "blocked"]);
 
 function text(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -56,7 +59,9 @@ export function parseProjectInput(body: unknown): { input?: ProjectInput; error?
     const milestone = item as Record<string, unknown>;
     const milestoneTitle = text(milestone.title, 180);
     const dueDate = text(milestone.dueDate, 20) || null;
-    return milestoneTitle ? [{ title: milestoneTitle, dueDate }] : [];
+    const status = text(milestone.status, 30);
+    const evidenceUrl = text(milestone.evidenceUrl, 500) || null;
+    return milestoneTitle ? [{ title: milestoneTitle, dueDate, status: allowedMilestoneStatuses.has(status) ? status as ProjectInput["milestones"][number]["status"] : "planned", evidenceUrl }] : [];
   });
 
   if (status === "published" && resourceGaps.length === 0) return { error: "Add at least one open resource gap before publishing." };

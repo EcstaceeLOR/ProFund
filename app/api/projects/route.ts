@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   if (projectError || !project) return NextResponse.json({ error: projectError?.message ?? "Could not create the project." }, { status: 500 });
 
   const gapError = input.resourceGaps.length ? (await supabase.from("resource_gaps").insert(input.resourceGaps.map((gap) => ({ project_id: project.id, kind: gap.kind, description: gap.description, target_amount: gap.targetAmount })))).error : null;
-  const milestoneError = !gapError && input.milestones.length ? (await supabase.from("milestones").insert(input.milestones.map((milestone) => ({ project_id: project.id, title: milestone.title, due_date: milestone.dueDate })))).error : null;
+  const milestoneError = !gapError && input.milestones.length ? (await supabase.from("milestones").insert(input.milestones.map((milestone) => ({ project_id: project.id, title: milestone.title, due_date: milestone.dueDate, status: milestone.status, evidence_url: milestone.evidenceUrl })))).error : null;
   if (gapError || milestoneError) {
     await supabase.from("projects").delete().eq("id", project.id).eq("owner_id", user.id);
     return NextResponse.json({ error: gapError?.message ?? milestoneError?.message ?? "Could not save project details." }, { status: 500 });

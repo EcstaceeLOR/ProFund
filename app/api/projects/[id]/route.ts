@@ -23,7 +23,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   const { error: gapDeleteError } = await supabase.from("resource_gaps").delete().eq("project_id", params.id);
   const { error: milestoneDeleteError } = await supabase.from("milestones").delete().eq("project_id", params.id);
   const gapError = !gapDeleteError && input.resourceGaps.length ? (await supabase.from("resource_gaps").insert(input.resourceGaps.map((gap) => ({ project_id: params.id, kind: gap.kind, description: gap.description, target_amount: gap.targetAmount })))).error : null;
-  const milestoneError = !gapError && input.milestones.length ? (await supabase.from("milestones").insert(input.milestones.map((milestone) => ({ project_id: params.id, title: milestone.title, due_date: milestone.dueDate })))).error : null;
+  const milestoneError = !gapError && input.milestones.length ? (await supabase.from("milestones").insert(input.milestones.map((milestone) => ({ project_id: params.id, title: milestone.title, due_date: milestone.dueDate, status: milestone.status, evidence_url: milestone.evidenceUrl })))).error : null;
   if (gapDeleteError || milestoneDeleteError || gapError || milestoneError) return NextResponse.json({ error: gapDeleteError?.message ?? milestoneDeleteError?.message ?? gapError?.message ?? milestoneError?.message ?? "Could not save project details." }, { status: 500 });
   return NextResponse.json({ ok: true });
 }
