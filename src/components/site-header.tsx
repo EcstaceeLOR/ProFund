@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export function SiteHeader() {
   return (
@@ -12,7 +13,7 @@ export function SiteHeader() {
       </nav>
       <div className="header-actions">
         <Link className="header-sign-in" href="/auth/sign-in">Sign in</Link>
-        <Link className="button button-lime button-small" href="/auth/sign-up">Create account</Link>
+        <Link className="button button-lime button-small" href="/auth/sign-up">Join ProFund <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" /></Link>
       </div>
     </header>
   );
