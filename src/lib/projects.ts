@@ -12,9 +12,10 @@ export type PublicProject = {
   verificationStatus: string;
   impactStatement: string | null;
   createdAt: string;
-  researcher: { fullName: string; organisation: string | null } | null;
+  researcher: { id: string; fullName: string; organisation: string | null } | null;
   resourceGaps: Array<{ id: string; kind: ResourceKind; description: string; targetAmount: number | null; status: string }>;
-  milestones: Array<{ id: string; title: string; dueDate: string | null; status: string }>;
+  milestones: Array<{ id: string; title: string; dueDate: string | null; status: string; evidenceUrl: string | null }>;
+  updates: Array<{ id: string; title: string; body: string; evidenceUrl: string | null; createdAt: string; milestoneTitle: string | null }>;
 };
 
 export type OwnedProject = PublicProject & { status: "draft" | "published" | "archived" };
@@ -31,6 +32,7 @@ type RawProject = RelatedRecord & {
   profiles: RelatedRecord | RelatedRecord[] | null;
   resource_gaps: RelatedRecord[] | null;
   milestones: RelatedRecord[] | null;
+  project_updates: RelatedRecord[] | null;
   status?: string;
 };
 
@@ -52,7 +54,7 @@ function normalizeProject(project: RawProject): PublicProject {
     verificationStatus: project.verification_status,
     impactStatement: project.impact_statement,
     createdAt: project.created_at,
-    researcher: researcher ? { fullName: asString(researcher.full_name, "Researcher"), organisation: asNullableString(researcher.organisation) } : null,
+    researcher: researcher ? { id: asString(researcher.id), fullName: asString(researcher.full_name, "Researcher"), organisation: asNullableString(researcher.organisation) } : null,
     resourceGaps: (project.resource_gaps ?? []).map((gap) => ({
       id: asString(gap.id),
       kind: asString(gap.kind, "expertise") as ResourceKind,
@@ -65,6 +67,15 @@ function normalizeProject(project: RawProject): PublicProject {
       title: asString(milestone.title),
       dueDate: asNullableString(milestone.due_date),
       status: asString(milestone.status, "planned"),
+      evidenceUrl: asNullableString(milestone.evidence_url),
+    })),
+    updates: (project.project_updates ?? []).map((update) => ({
+      id: asString(update.id),
+      title: asString(update.title),
+      body: asString(update.body),
+      evidenceUrl: asNullableString(update.evidence_url),
+      createdAt: asString(update.created_at),
+      milestoneTitle: asNullableString(firstRecord(update.milestones as RelatedRecord | RelatedRecord[] | null)?.title),
     })),
   };
 }
@@ -76,7 +87,7 @@ export async function getPublicProjects(filters: { query?: string; area?: string
   if (!isConfigured()) return { available: false, projects: [] as PublicProject[] };
   try {
     const supabase = createClient();
-    let query = supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(full_name,organisation),resource_gaps(id,kind,description,target_amount,status)").eq("status", "published").order("created_at", { ascending: false });
+    let query = supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status)").eq("status", "published").order("created_at", { ascending: false });
     const search = filters.query ? escapeSearch(filters.query) : "";
     if (search) query = query.or(`title.ilike.%${search}%,summary.ilike.%${search}%,research_area.ilike.%${search}%`);
     const area = filters.area ? escapeSearch(filters.area) : "";
@@ -95,7 +106,7 @@ export async function getPublicProject(id: string) {
   if (!isConfigured()) return null;
   try {
     const supabase = createClient();
-    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status)").eq("id", id).eq("status", "published").maybeSingle();
+    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("status", "published").maybeSingle();
     if (error || !data) return null;
     return normalizeProject(data as unknown as RawProject);
   } catch { return null; }
@@ -105,10 +116,25 @@ export async function getOwnedProject(id: string, ownerId: string): Promise<Owne
   if (!isConfigured()) return null;
   try {
     const supabase = createClient();
-    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,status,profiles:owner_id(full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status)").eq("id", id).eq("owner_id", ownerId).maybeSingle();
+    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,status,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("owner_id", ownerId).maybeSingle();
     if (error || !data) return null;
     const project = normalizeProject(data as unknown as RawProject);
     return { ...project, status: (asString((data as Record<string, unknown>).status, "draft") as OwnedProject["status"]) };
+  } catch { return null; }
+}
+
+export async function getPublicResearcherPortfolio(id: string) {
+  if (!isConfigured()) return null;
+  try {
+    const supabase = createClient();
+    const { data: profile, error: profileError } = await supabase.from("profiles").select("id,full_name,organisation,bio,focus_areas,is_public").eq("id", id).eq("is_public", true).maybeSingle();
+    if (profileError || !profile) return null;
+    const { data: projects, error: projectsError } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url)").eq("owner_id", id).eq("status", "published").order("created_at", { ascending: false });
+    if (projectsError) return null;
+    return {
+      profile: { id: profile.id, fullName: profile.full_name, organisation: profile.organisation, bio: profile.bio, focusAreas: profile.focus_areas ?? [] },
+      projects: ((projects ?? []) as unknown as RawProject[]).map(normalizeProject),
+    };
   } catch { return null; }
 }
 
