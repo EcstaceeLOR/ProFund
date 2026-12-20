@@ -9,7 +9,7 @@ type GapInput = { kind: ResourceKind; description: string; targetAmount: string 
 type MilestoneStatus = "planned" | "in_progress" | "submitted" | "accepted" | "blocked";
 type MilestoneInput = { title: string; dueDate: string; status: MilestoneStatus; evidenceUrl: string };
 
-type ProjectFormProject = Pick<PublicProject, "id" | "title" | "summary" | "researchArea" | "impactStatement" | "resourceGaps" | "milestones"> & { status?: "draft" | "published" | "archived" };
+type ProjectFormProject = Pick<PublicProject, "id" | "title" | "summary" | "researchArea" | "impactStatement" | "supporterBenefits" | "resourceGaps" | "milestones"> & { status?: "draft" | "published" | "archived" };
 
 const emptyGap = (): GapInput => ({ kind: "funding", description: "", targetAmount: "" });
 const emptyMilestone = (): MilestoneInput => ({ title: "", dueDate: "", status: "planned", evidenceUrl: "" });
@@ -20,6 +20,7 @@ export function ProjectForm({ initialProject }: { initialProject?: ProjectFormPr
   const [summary, setSummary] = useState(initialProject?.summary ?? "");
   const [researchArea, setResearchArea] = useState(initialProject?.researchArea ?? "");
   const [impactStatement, setImpactStatement] = useState(initialProject?.impactStatement ?? "");
+  const [supporterBenefits, setSupporterBenefits] = useState(initialProject?.supporterBenefits ?? "");
   const [gaps, setGaps] = useState<GapInput[]>(initialProject?.resourceGaps.map((gap) => ({ kind: gap.kind, description: gap.description, targetAmount: gap.targetAmount?.toString() ?? "" })) ?? [emptyGap()]);
   const [milestones, setMilestones] = useState<MilestoneInput[]>(initialProject?.milestones.map((milestone) => ({ title: milestone.title, dueDate: milestone.dueDate ?? "", status: milestone.status as MilestoneStatus, evidenceUrl: milestone.evidenceUrl ?? "" })) ?? [emptyMilestone()]);
   const [message, setMessage] = useState("");
@@ -40,7 +41,7 @@ export function ProjectForm({ initialProject }: { initialProject?: ProjectFormPr
       const response = await fetch(initialProject ? `/api/projects/${initialProject.id}` : "/api/projects", {
         method: initialProject ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, summary, researchArea, impactStatement, status, resourceGaps: gaps, milestones }),
+        body: JSON.stringify({ title, summary, researchArea, impactStatement, supporterBenefits, status, resourceGaps: gaps, milestones }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Could not save the project.");
@@ -66,6 +67,7 @@ export function ProjectForm({ initialProject }: { initialProject?: ProjectFormPr
         <label>Research area<input required maxLength={100} value={researchArea} onChange={(event) => setResearchArea(event.target.value)} placeholder="e.g. public health, climate science, fintech" /></label>
         <label>What are you researching?<textarea required minLength={20} rows={6} maxLength={2000} value={summary} onChange={(event) => setSummary(event.target.value)} placeholder="Describe the problem, approach, and expected outcome in plain language." /></label>
         <label>Expected social or commercial impact<textarea rows={4} maxLength={2000} value={impactStatement} onChange={(event) => setImpactStatement(event.target.value)} placeholder="What changes if this research succeeds?" /></label>
+        <label>What can supporters expect in return? <span className="field-hint">Optional and transparent</span><textarea rows={4} maxLength={2000} value={supporterBenefits} onChange={(event) => setSupporterBenefits(event.target.value)} placeholder="For example: progress updates, acknowledgement, a findings briefing, collaboration, or no specific return. Be clear about what you can offer." /></label>
       </section>
 
       <section className="project-form-section">

@@ -11,6 +11,7 @@ export type PublicProject = {
   researchArea: string;
   verificationStatus: string;
   impactStatement: string | null;
+  supporterBenefits: string | null;
   createdAt: string;
   researcher: { id: string; fullName: string; organisation: string | null } | null;
   resourceGaps: Array<{ id: string; kind: ResourceKind; description: string; targetAmount: number | null; status: string }>;
@@ -28,6 +29,7 @@ type RawProject = RelatedRecord & {
   research_area: string;
   verification_status: string;
   impact_statement: string | null;
+  supporter_benefits: string | null;
   created_at: string;
   profiles: RelatedRecord | RelatedRecord[] | null;
   resource_gaps: RelatedRecord[] | null;
@@ -53,6 +55,7 @@ function normalizeProject(project: RawProject): PublicProject {
     researchArea: project.research_area,
     verificationStatus: project.verification_status,
     impactStatement: project.impact_statement,
+    supporterBenefits: project.supporter_benefits,
     createdAt: project.created_at,
     researcher: researcher ? { id: asString(researcher.id), fullName: asString(researcher.full_name, "Researcher"), organisation: asNullableString(researcher.organisation) } : null,
     resourceGaps: (project.resource_gaps ?? []).map((gap) => ({
@@ -87,7 +90,7 @@ export async function getPublicProjects(filters: { query?: string; area?: string
   if (!isConfigured()) return { available: false, projects: [] as PublicProject[] };
   try {
     const supabase = createClient();
-    let query = supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status)").eq("status", "published").order("created_at", { ascending: false });
+    let query = supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,supporter_benefits,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status)").eq("status", "published").order("created_at", { ascending: false });
     const search = filters.query ? escapeSearch(filters.query) : "";
     if (search) query = query.or(`title.ilike.%${search}%,summary.ilike.%${search}%,research_area.ilike.%${search}%`);
     const area = filters.area ? escapeSearch(filters.area) : "";
@@ -106,7 +109,7 @@ export async function getPublicProject(id: string) {
   if (!isConfigured()) return null;
   try {
     const supabase = createClient();
-    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("status", "published").maybeSingle();
+    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,supporter_benefits,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("status", "published").maybeSingle();
     if (error || !data) return null;
     return normalizeProject(data as unknown as RawProject);
   } catch { return null; }
@@ -116,7 +119,7 @@ export async function getOwnedProject(id: string, ownerId: string): Promise<Owne
   if (!isConfigured()) return null;
   try {
     const supabase = createClient();
-    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,status,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("owner_id", ownerId).maybeSingle();
+    const { data, error } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,supporter_benefits,created_at,status,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url),project_updates(id,title,body,evidence_url,created_at,milestones(title))").eq("id", id).eq("owner_id", ownerId).maybeSingle();
     if (error || !data) return null;
     const project = normalizeProject(data as unknown as RawProject);
     return { ...project, status: (asString((data as Record<string, unknown>).status, "draft") as OwnedProject["status"]) };
@@ -129,7 +132,7 @@ export async function getPublicResearcherPortfolio(id: string) {
     const supabase = createClient();
     const { data: profile, error: profileError } = await supabase.from("profiles").select("id,full_name,organisation,bio,focus_areas,is_public").eq("id", id).eq("is_public", true).maybeSingle();
     if (profileError || !profile) return null;
-    const { data: projects, error: projectsError } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url)").eq("owner_id", id).eq("status", "published").order("created_at", { ascending: false });
+    const { data: projects, error: projectsError } = await supabase.from("projects").select("id,title,summary,research_area,verification_status,impact_statement,supporter_benefits,created_at,profiles:owner_id(id,full_name,organisation),resource_gaps(id,kind,description,target_amount,status),milestones(id,title,due_date,status,evidence_url)").eq("owner_id", id).eq("status", "published").order("created_at", { ascending: false });
     if (projectsError) return null;
     return {
       profile: { id: profile.id, fullName: profile.full_name, organisation: profile.organisation, bio: profile.bio, focusAreas: profile.focus_areas ?? [] },

@@ -5,6 +5,7 @@ export type ProjectInput = {
   summary: string;
   researchArea: string;
   impactStatement: string | null;
+  supporterBenefits: string | null;
   status: "draft" | "published";
   resourceGaps: Array<{
     kind: ResourceKind;
@@ -33,6 +34,7 @@ export function parseProjectInput(body: unknown): { input?: ProjectInput; error?
   const summary = text(payload.summary, 2000);
   const researchArea = text(payload.researchArea, 100);
   const impactStatement = text(payload.impactStatement, 2000) || null;
+  const supporterBenefits = text(payload.supporterBenefits, 2000) || null;
   const status = text(payload.status, 20);
 
   if (title.length < 3) return { error: "Add a project title with at least 3 characters." };
@@ -66,5 +68,5 @@ export function parseProjectInput(body: unknown): { input?: ProjectInput; error?
 
   if (status === "published" && resourceGaps.length === 0) return { error: "Add at least one open resource gap before publishing." };
 
-  return { input: { title, summary, researchArea, impactStatement, status: status as ProjectInput["status"], resourceGaps, milestones } };
+  return { input: { title, summary, researchArea, impactStatement, supporterBenefits, status: status as ProjectInput["status"], resourceGaps, milestones } };
 }

@@ -17,7 +17,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   const parsed = parseProjectInput(await request.json());
   if (parsed.error || !parsed.input) return NextResponse.json({ error: parsed.error }, { status: 400 });
   const input = parsed.input;
-  const { error: projectError } = await supabase.from("projects").update({ title: input.title, summary: input.summary, research_area: input.researchArea, impact_statement: input.impactStatement, status: input.status, updated_at: new Date().toISOString() }).eq("id", params.id).eq("owner_id", user.id);
+  const { error: projectError } = await supabase.from("projects").update({ title: input.title, summary: input.summary, research_area: input.researchArea, impact_statement: input.impactStatement, supporter_benefits: input.supporterBenefits, status: input.status, updated_at: new Date().toISOString() }).eq("id", params.id).eq("owner_id", user.id);
   if (projectError) return NextResponse.json({ error: projectError.message }, { status: 500 });
 
   const { error: gapDeleteError } = await supabase.from("resource_gaps").delete().eq("project_id", params.id);

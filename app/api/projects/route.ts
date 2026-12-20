@@ -32,6 +32,7 @@ export async function POST(request: Request) {
     summary: input.summary,
     research_area: input.researchArea,
     impact_statement: input.impactStatement,
+    supporter_benefits: input.supporterBenefits,
     status: input.status,
     verification_status: "not_started",
   }).select("id").single();

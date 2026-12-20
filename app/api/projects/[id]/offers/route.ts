@@ -16,6 +16,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   const body = await request.json() as Record<string, unknown>;
   const kind = text(body.kind, 30) as ResourceKind;
   const details = text(body.details, 2000);
+  const expectations = text(body.expectations, 1000) || null;
   const gapId = text(body.resourceGapId, 80) || null;
   const rawAmount = body.amount;
   const amount = rawAmount === "" || rawAmount === null || typeof rawAmount === "undefined" ? null : Number(rawAmount);
@@ -26,7 +27,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     if (!gap) return NextResponse.json({ error: "Choose an open gap from this project." }, { status: 400 });
   }
 
-  const { data: offer, error } = await supabase.from("support_offers").insert({ project_id: params.id, resource_gap_id: gapId, supporter_id: user.id, kind, amount, offer_details: details }).select("id").single();
+  const { data: offer, error } = await supabase.from("support_offers").insert({ project_id: params.id, resource_gap_id: gapId, supporter_id: user.id, kind, amount, offer_details: details, supporter_expectations: expectations }).select("id").single();
   if (error || !offer) return NextResponse.json({ error: error?.message ?? "Could not send the offer." }, { status: 500 });
   return NextResponse.json({ offerId: offer.id }, { status: 201 });
 }
