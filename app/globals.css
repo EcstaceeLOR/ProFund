@@ -155,7 +155,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-detail-owner strong { font-size: 1.2rem; letter-spacing: -0.04em; }
 .project-detail-owner > span:last-child { color: var(--muted); font-size: 0.85rem; }
 .project-detail-layout { border-top: 1px solid var(--line); display: grid; gap: 5rem; grid-template-columns: 1.15fr 0.85fr; padding-bottom: 8rem; padding-top: 4rem; }
-.project-summary { color: #30302d; font-size: clamp(1rem, 1.35vw, 1.18rem); letter-spacing: 0; line-height: 1.7; margin: 0; max-width: 720px; overflow-wrap: anywhere; }
+.project-summary { color: #30302d; font-size: clamp(1rem, 1.35vw, 1.18rem); letter-spacing: 0; line-height: 1.7; margin: 0; max-width: 720px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .impact-panel { background: var(--black); color: var(--paper); margin-top: 3rem; max-width: 700px; padding: 1.5rem; }
 .impact-panel p { font-size: 1rem; line-height: 1.55; margin: 1.4rem 0 0; }
 .milestone-section { border-top: 1px solid var(--line); margin-top: 4.5rem; padding-top: 1.3rem; }
