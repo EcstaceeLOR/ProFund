@@ -1,16 +1,10 @@
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 
 export default function AboutPage() {
   return (
     <main>
-      <header className="site-header">
-        <Link className="brand" href="/">ProFund<span>.</span></Link>
-        <nav className="top-nav" aria-label="Primary navigation">
-          <Link href="/projects">Discover projects</Link>
-          <Link className="active" href="/about">About ProFund</Link>
-        </nav>
-        <Link className="button button-lime button-small" href="/projects">Explore work</Link>
-      </header>
+      <SiteHeader />
       <section className="page-wrap about-page">
         <p className="eyebrow">ABOUT PROFUND</p>
         <h1>Good research deserves a route to reality.</h1>

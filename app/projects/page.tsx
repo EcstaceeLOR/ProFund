@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 
 const sampleProjects = [
   { title: "Malaria early-warning model", institution: "University of Ibadan", gap: "Dataset access", area: "AI + health" },
@@ -9,14 +10,7 @@ const sampleProjects = [
 export default function ProjectsPage() {
   return (
     <main>
-      <header className="site-header">
-        <Link className="brand" href="/">ProFund<span>.</span></Link>
-        <nav className="top-nav" aria-label="Primary navigation">
-          <Link className="active" href="/projects">Discover projects</Link>
-          <Link href="/about">About ProFund</Link>
-        </nav>
-        <Link className="button button-lime button-small" href="/">Home</Link>
-      </header>
+      <SiteHeader />
       <section className="page-wrap page-heading">
         <p className="eyebrow">01 / DISCOVER</p>
         <h1>Find work worth backing.</h1>
